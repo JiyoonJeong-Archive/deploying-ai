@@ -2,13 +2,20 @@
 import requests
 from langchain.tools import tool
 
+# added to load environment variables from .env file while hiding the NASA API key-m 
+import os
+from dotenv import load_dotenv
+load_dotenv()
+load_dotenv(".secrets_new")
+nasa_api = os.getenv('NASA_API_KEY')
+
 @tool
 def get_nasa_space_data() -> str:
     """
     Fetches contemporary astronomical information from the NASA Astronomy Picture of the Day (APOD) API.
     Returns structured data that needs to be translated into an academic, natural tone.
     """
-    url = "https://api.nasa.gov/planetary/apod?api_key=m84PpG9SB8KFHmWeZ47xfuj3sOv01bnhSFFPQjWA"
+    url = f"https://api.nasa.gov/planetary/apod?api_key={nasa_api}"
     try:
         response = requests.get(url, timeout=10)
         if response.status_code == 200:
